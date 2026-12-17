@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0c">
+  <title>{% block title %}NEXORA | فروشگاه تخصصی لپ‌تاپ{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="navbar">
+  <a class="logo" href="{{ url_for('index') }}"><span class="logo-mark">N</span>NEXORA<span class="logo-dot">.</span></a>
+  <nav class="nav-links"><a href="{{ url_for('index') }}">خانه</a><a href="{{ url_for('shop') }}">فروشگاه</a><a href="{{ url_for('shop', category='گیمینگ') }}">گیمینگ</a></nav>
+  <div class="nav-actions">
+    {% if current_user %}<a class="nav-user" href="{{ url_for('orders') }}">{{ current_user }}</a><a href="{{ url_for('logout') }}">خروج</a>{% else %}<a href="{{ url_for('login') }}">ورود</a>{% endif %}
+    <a class="cart-link" href="{{ url_for('cart') }}">سبد خرید <span>{{ cart_count }}</span></a>
+  </div>
+  <button class="menu-toggle" aria-label="باز کردن منو">☰</button>
+</header>
+<main>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer class="footer"><div class="logo"><span class="logo-mark">N</span>NEXORA<span class="logo-dot">.</span></div><p>تجربه‌ای دقیق‌تر برای انتخاب ابزار بعدی شما.</p><span>© 2026 NEXORA. ساخته‌شده برای عاشقان تکنولوژی.</span></footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

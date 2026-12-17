@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }} | NEXORA{% endblock %}
+{% block content %}
+<section class="container product-detail">
+ <div class="detail-image reveal"><img src="{{ item.image }}" alt="{{ item.name }}"></div>
+ <div class="detail-info reveal"><span class="eyebrow">{{ item.brand }} / {{ item.category }}</span><h1>{{ item.name }}</h1><p>{{ item.description }}</p><div class="detail-spec">{{ item.specs }}</div><div class="detail-price"><strong>{{ "{:,}".format(item.price) }}</strong> تومان</div><p class="stock">● {{ item.stock }} عدد موجود در انبار</p><form method="post" action="{{ url_for('add_to_cart',product_id=item.id) }}"><button class="btn btn-primary">افزودن به سبد خرید <span>↙</span></button></form><a class="text-link" href="{{ url_for('shop') }}">بازگشت به فروشگاه</a></div>
+</section>
+{% endblock %}

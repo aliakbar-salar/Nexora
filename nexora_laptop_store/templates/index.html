@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero container">
+ <div class="hero-copy reveal"><span class="eyebrow"><i></i> نسل جدید انتخاب هوشمند</span>
+  <h1>قدرتی که<br><em>متفاوت</em> فکر می‌کند.</h1>
+  <p>از خلق ایده تا فتح میدان بازی؛ لپ‌تاپی انتخاب کن که محدودیت‌ها را جابه‌جا کند.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('shop') }}">مشاهده محصولات <span>↙</span></a><a class="text-link" href="#featured">کشف محصولات ویژه</a></div>
+  <div class="hero-stats"><div><strong>۲۴+</strong><small>مدل منتخب</small></div><div><strong>۵</strong><small>برند معتبر</small></div><div><strong>۱۰۰٪</strong><small>انتخاب هوشمند</small></div></div>
+ </div>
+ <div class="hero-visual reveal"><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-chip">PERFORMANCE<br><b>REDEFINED</b></div>
+  <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=1200" alt="لپ‌تاپ گیمینگ" class="hero-laptop">
+  <div class="floating-tag tag-top"><span class="pulse"></span> انتخاب‌های برتر</div><div class="floating-tag tag-bottom">NEXORA / 2026</div>
+ </div>
+</section>
+<section class="ticker"><div>PERFORMANCE <b>✳</b> DESIGN <b>✳</b> INNOVATION <b>✳</b> PERFORMANCE <b>✳</b> DESIGN <b>✳</b> INNOVATION <b>✳</b></div></section>
+<section class="section container" id="featured">
+ <div class="section-head reveal"><div><span class="eyebrow">CURATED FOR YOU</span><h2>انتخاب‌های <em>ویژه</em></h2></div><a class="text-link" href="{{ url_for('shop') }}">تمام محصولات ↙</a></div>
+ <div class="product-grid">{% for item in featured %}{% include "_product_card.html" %}{% endfor %}</div>
+</section>
+<section class="category-band container reveal"><div><span class="eyebrow">FIND YOUR MACHINE</span><h2>برای هر ایده،<br><em>یک ابزار قدرتمند.</em></h2></div><div class="category-links"><a href="{{ url_for('shop',category='گیمینگ') }}">گیمینگ <span>↙</span></a><a href="{{ url_for('shop',category='دانشجویی') }}">دانشجویی <span>↙</span></a><a href="{{ url_for('shop',category='طراحی و حرفه‌ای') }}">حرفه‌ای <span>↙</span></a></div></section>
+{% endblock %}

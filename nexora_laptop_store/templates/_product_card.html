@@ -1,0 +1,7 @@
+<article class="product-card reveal">
+ <a class="product-image" href="{{ url_for('product',product_id=item.id) }}"><img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">{% if item.featured %}<span class="product-badge">منتخب NEXORA</span>{% endif %}<span class="image-arrow">↙</span></a>
+ <div class="product-meta"><span>{{ item.brand }}</span><span>{{ item.category }}</span></div>
+ <a class="product-name" href="{{ url_for('product',product_id=item.id) }}">{{ item.name }}</a>
+ <p class="spec-line">{{ item.specs }}</p>
+ <div class="product-bottom"><div><strong>{{ "{:,}".format(item.price) }}</strong><small>تومان</small>{% if item.old_price %}<del>{{ "{:,}".format(item.old_price) }}</del>{% endif %}</div><form method="post" action="{{ url_for('add_to_cart',product_id=item.id) }}"><button class="add-btn" aria-label="افزودن به سبد">+</button></form></div>
+</article>

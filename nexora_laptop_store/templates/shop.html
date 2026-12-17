@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}فروشگاه | NEXORA{% endblock %}
+{% block content %}
+<section class="page-hero container"><span class="eyebrow">THE COLLECTION</span><h1>فروشگاه <em>لپ‌تاپ‌ها</em></h1><p>مشخصات را مقایسه کن؛ انتخاب نهایی با توست.</p></section>
+<section class="container shop-layout">
+ <aside class="filters"><h3>جست‌وجو و فیلتر</h3><form method="get"><input name="q" value="{{ q }}" placeholder="نام یا مشخصات محصول..."><select name="brand"><option value="">همه برندها</option>{% for b in ['ASUS','Apple','Lenovo','HP','MSI'] %}<option {% if brand==b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select><select name="category"><option value="">همه دسته‌ها</option>{% for c in ['گیمینگ','دانشجویی','اداری','طراحی و حرفه‌ای'] %}<option {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button class="btn btn-primary full">اعمال فیلتر</button></form></aside>
+ <div class="shop-results"><div class="results-top"><span>{{ products|length }} محصول پیدا شد</span><span>منتخب NEXORA</span></div><div class="product-grid">{% for item in products %}{% include "_product_card.html" %}{% else %}<p class="empty">محصولی با این مشخصات پیدا نشد.</p>{% endfor %}</div></div>
+</section>
+{% endblock %}

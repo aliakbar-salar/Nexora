@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<section class="page-hero container"><span class="eyebrow">CONTROL CENTER</span><h1>پنل <em>مدیریت</em></h1></section>
+<section class="container admin-layout"><div class="admin-panel"><h2>افزودن محصول</h2><form method="post" action="{{ url_for('create_product') }}" class="admin-form"><input name="name" placeholder="نام محصول" required><input name="brand" placeholder="برند"><input name="category" placeholder="دسته‌بندی"><input name="price" type="number" placeholder="قیمت به تومان" required><input name="stock" type="number" placeholder="موجودی" value="5"><input name="image" placeholder="آدرس تصویر"><input name="specs" placeholder="مشخصات کوتاه"><textarea name="description" placeholder="توضیحات"></textarea><button class="btn btn-primary">ثبت محصول</button></form></div>
+<div class="admin-panel"><h2>محصولات</h2>{% for p in products %}<div class="admin-row"><span>{{ p.name }}</span><form method="post" action="{{ url_for('delete_product',pid=p.id) }}"><button class="remove">حذف</button></form></div>{% endfor %}</div>
+<div class="admin-panel"><h2>سفارش‌ها</h2>{% for o in orders %}<div class="admin-row"><span>#{{ o.id }} · {{ o.name }}</span><b>{{ "{:,}".format(o.total) }} تومان</b></div>{% else %}<p>سفارشی ثبت نشده.</p>{% endfor %}</div></section>
+{% endblock %}
